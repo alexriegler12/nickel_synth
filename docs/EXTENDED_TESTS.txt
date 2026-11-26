@@ -1,0 +1,53 @@
+Fresh original RM-4 v8.11 bytecode oracle (decoded MCU SHA-256 checked)
+slot configuration and flags PASS 6 events
+gain increment immediate and saturation PASS 14 events
+gain countdown reload PASS 10 events
+gain sentinel FF PASS 6 events
+gain ramp and step counter interaction PASS 9 events
+F2 ramp at maximum PASS 5 events
+F2 ramp below maximum PASS 5 events
+DSP explicit and mode-default commands PASS 4 events
+DSP request in alternate mode PASS 2 events
+wait on empty FIFO PASS 1 events
+wait and resume PASS 3 events
+FIFO ready without wait PASS 2 events
+conditional repeat empty PASS 2 events
+conditional repeat populated PASS 5 events
+ordinary pass with trailing notes PASS 5 events
+zero-duration note followed by timed note PASS 2 events
+F0 suppresses physical routing PASS 2 events
+full note opcode sweep scale 1 PASS 154 events
+full note opcode sweep scale 3 PASS 154 events
+full note opcode sweep scale 10 PASS 154 events
+PASS: 86 reserved opcodes rejected (original stops playback)
+PASS: 20 synthetic streams, 545 exact interface events, 83405 original instructions in captures
+Scope: original single-slot decoder, nominal timestamps, gain and FIFO; DSP/peripheral calls remain external.
+
+Fresh original MCU-path digital PCM oracle (fast Thumb interpreter)
+slot configuration and flags PASS 8200 samples
+gain increment immediate and saturation PASS 9800 samples
+gain countdown reload PASS 9000 samples
+gain sentinel FF PASS 8200 samples
+gain ramp and step counter interaction PASS 211000 samples
+zero-duration note followed by timed note PASS 7400 samples
+PASS: 6 extra MCU PCM comparisons, 253600 samples
+
+Full archived regression (make check)
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+13/13 exact; 3779376 PCM words; original source: archived independent captures
+31/31 exact; 11470400 portable samples
+PASS: 6 extra MCU PCM comparisons, 253600 samples
+PASS: 86 reserved opcodes rejected (original stops playback)
+PASS: 20 synthetic streams, 545 exact interface events, 83405 original instructions in captures
+PASS: 36 resource hashes, 31 independent event expansions and audible-preview buffers, 5 MIDI renders, 6 malformed streams
+PASS: 63 route-profile comparisons, 6686 note/rest comparisons, 1210069 original instructions in captures
+
+Five configuration profiles
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=20000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=16000 voices=6 layers=2 tracks=10 state=1328 mix=16
+PASS rate=8000 voices=2 layers=1 tracks=0 state=236 mix=8
+FIFO-disabled library build: PASS
+MUL8 and single-rate original PCM: 13/13 each
+C/H 8.3 compliance: 21 files

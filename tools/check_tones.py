@@ -63,7 +63,7 @@ def main():
             print(f'{row["name"]},legacy-tone,{len(actual)},{len(pcm)//2},{hashlib.sha256(pcm).hexdigest()}')
     with tempfile.TemporaryDirectory() as temp:
         bad=Path(temp)/'bad.tone'
-        for suffix in (b'',b'\x05\x00\x07\x0b',b'\x06\x07\x0b',b'\x72',b'\x01\x07\x0b',b'\x07\x0b\x00'):
+        for suffix in (b'',b'\x05\x00\x07\x0b',b'\x06\x07\x0b',b'\x72',b'\x01',b'\x07\x0b\x00'):
             bad.write_bytes(b'\x00\x02\xfc\x09'+suffix)
             assert subprocess.run([exe,'--events',bad],stdout=subprocess.DEVNULL).returncode!=0
     assert counts=={'midi':5,'tone':31}

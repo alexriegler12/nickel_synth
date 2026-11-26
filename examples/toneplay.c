@@ -75,21 +75,30 @@ int main(int argc, char **argv)
         return 1;
     }
     while ((rc = nickel_tone_next(&tone, &event)) > 0) {
+        if (event.kind == NICKEL_TONE_WAIT) {
+            fputs("Tone awaits an external mode byte.\n", stderr);
+            rc = -1; break;
+        }
         if (dump == 3) {
-            if (event.kind != NICKEL_TONE_CONTROL)
+            if (event.kind == NICKEL_TONE_NOTE || event.kind == NICKEL_TONE_REST)
                 printf("%lu,%u,%u,%u,%u\n", (unsigned long)event.timestamp,
                        event.opcode, event.tone_id, event.value, event.gain);
             continue;
         }
         if (dump == 2) {
             printf("%lu,%u,%u,%u\n", (unsigned long)event.timestamp,
-                   event.opcode, event.kind == NICKEL_TONE_CONTROL ? event.value : event.tone_id,
-                   event.kind == NICKEL_TONE_CONTROL ? 0 : event.value);
+                   event.opcode, (event.kind == NICKEL_TONE_CONTROL || event.kind == NICKEL_TONE_DSP) ? event.value : event.tone_id,
+                   event.kind == NICKEL_TONE_CONTROL ? 0U :
+                   event.kind == NICKEL_TONE_DSP ? (unsigned int)(event.duration / NICKEL_TONE_UNIT) : event.value);
             continue;
         }
         if (dump) {
             printf("%u,%u,%u\n", event.kind, event.opcode, event.value);
             continue;
+        }
+        if (event.kind == NICKEL_TONE_DSP || event.tone_id >= 105U || tone.mode == 0xf0) {
+            fputs("Tone requires an external audio route.\n", stderr);
+            rc = -1; break;
         }
         if (event.kind == NICKEL_TONE_CONTROL)
             continue; /* Preserve these in --events; physical control output is not simulated. */

@@ -119,3 +119,18 @@ pre-peripheral digital PCM boundary. The original decoded PPM supplied all
 for fresh byte-for-byte comparisons. See `MCU_TONE_PCM.md` and `PPM_NAMES.md`.
 The historical preview-only limitations above still apply to no-option
 preview rendering, the DSP alternative and physical handset outputs.
+
+
+## Extended monophonic bytecode coverage
+
+The original jump table and default branch are fully classified. Fresh
+execution of 20 synthetic command streams yielded 545 exact portable
+interface records (83,405 original instructions); all 86 reserved opcode
+values terminate original playback and are rejected by the bounded port.
+The note opcode sweep covers all 154 dispatch values at scales 1, 3 and 10.
+Six additional MCU-path PCM cases passed byte-for-byte (253,600 samples).
+`make check` replays the archived independent references. See
+`TONE_FORMAT.md` and `EXTENDED_TESTS.txt` for commands and detailed scope.
+The factory 31/31 and previous 13/13 PCM references still pass. This does
+not imply that every original OS service, unsupported input or DSP waveform
+has been reconstructed.

@@ -79,3 +79,20 @@ persistent task descriptor, scheduling offset and PCM renderer were connected
 in the original instruction oracle. All 31 named monophonic ringtones match
 portable PCM in the modeled pre-peripheral MCU path. See `MCU_TONE_PCM.md` for
 exact addresses, tests, emulator acceleration and remaining boundaries.
+
+
+## Unused command dispatch
+
+The halfword jump table at `01081EA0` maps 00–10 into interpreter handlers;
+03 aliases the general note branch, and 0C aliases the skip handler. The
+default branch uses a signed difference from 40; AA substitutes slot mode.
+We classified all remaining byte values using this branch, then executed
+synthetic probes in the verification CPU. Observers at actual handler
+instruction addresses record configuration bytes, gain after update, FIFO
+mode changes, waits and DSP request arguments. FIFO input is inserted by
+calling original routine `01081E14`, not by reimplementing queue pop. The
+new `tools/check_tone_extended.py` compares those independently generated
+rows against a C89 host driver; `tools/check_tone_extra_pcm.py` adds the
+normal-ARM synthetic PCM comparisons. No observer computes the note IDs,
+gain progression or mode transitions on behalf of the original firmware.
+See `TONE_FORMAT.md` for the opcode matrix and bounded-port differences.

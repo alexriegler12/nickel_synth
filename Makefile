@@ -51,8 +51,17 @@ tone-pcm-render:
 	$(MAKE) BUILD=build-mcu CONFIG=-DNICKEL_NRT_QUEUE=64 tone-render
 tone-pcm-check: tone-pcm-render
 	python3 tools/check_tone_pcm.py --build build-mcu
+	python3 tools/check_tone_extra_pcm.py --build build-mcu
 
 .PHONY: fast-oracle
 fast-oracle:
 	mkdir -p build
 	$(CC) -O3 -shared -fPIC research/fastthmb.c -o build/fastthumb.so
+
+# Synthetic command coverage, including mode FIFO and DSP request boundaries.
+$(BUILD)/toneext: tests/toneext.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+.PHONY: tone-ext-check
+tone-ext-check: $(BUILD)/toneext
+	python3 tools/check_tone_extended.py --build $(BUILD)
+check: tone-ext-check

@@ -182,7 +182,8 @@ Nokia ringtone container. `nickel_note_hz` also accepts an explicit frequency.
 
 Run `make check` for C89 unit tests, 13 byte-for-byte firmware PCM comparisons,
 all 36 resource hashes, five MIDI renders, 31 legacy tone decode/preview tests,
-63 original-interpreter route/profile trace comparisons, and 31 MCU-path PCM length/hash comparisons.
+63 original-interpreter route/profile trace comparisons, 31 factory MCU-path PCM length/hash comparisons,
+20 synthetic bytecode streams, 86 reserved-byte checks, and six additional MCU PCM comparisons.
 No external research archive or firmware is required for archived comparisons.
 Use `sh tools/profiles.sh` for five build profiles. See [validation](docs/VALIDATION.md)
 and [reverse engineering](docs/REVERSE_ENGINEERING.md) for reproduction using a
@@ -193,8 +194,9 @@ research tool only; it is never linked to the library.
 
 The [ringtones](ringtones/README.md) directory contains all 36 named records
 recovered from one RM-4 v8.11 PPM: five MIDI and 31 legacy tone streams.
-The optional C89 `nktone.h` / `nktone.c` reader expands their observed command
-structure and reproduces the firmware-traced note schedule. `make tone-render`
+The optional C89 `nktone.h` / `nktone.c` reader reconstructs the command dispatch, including the previously unused
+mode FIFO, gain countdown, slot configuration and DSP request commands.
+It reproduces the firmware-traced note schedule. `make tone-render`
 builds a schedule dumper and preview player:
 
 ```sh
@@ -211,6 +213,16 @@ The no-option renderer remains the smaller immediate-note preview. Original
 UTF-16BE names were freshly verified against the decoded PPM. See
 [MCU PCM verification](docs/MCU_TONE_PCM.md), [PPM name extraction](docs/PPM_NAMES.md)
 and [tone interpreter analysis](docs/TONE_FORMAT.md).
+
+The extended interpreter has synthetic tests for all 256 opcode values:
+154 note-dispatch values, 16 structural/control opcodes and 86 reserved
+values. The 20 valid synthetic streams produced 545 exact event comparisons,
+and six normal MCU-path synthetic streams produced 253,600 matching PCM
+samples. Run `make tone-ext-check` for the archived comparison or see
+[TONE_FORMAT.md](docs/TONE_FORMAT.md) for fresh original execution commands,
+mode FIFO usage, DSP event handling and the intentionally bounded behavior.
+This covers command classification and tested single-slot behavior, not
+physical DSP audio or every possible handset service state.
 
 ## Source and Git layout
 

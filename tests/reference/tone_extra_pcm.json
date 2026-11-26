@@ -1,0 +1,59 @@
+{
+  "firmware_sha256": "088476777bd8ca582ab5d92b252cf18fae6557bd7001dfe533f983ac0432d15d",
+  "cases": [
+    {
+      "case": {
+        "name": "slot configuration and flags",
+        "payload": "0001ab02fd70020c0f71021072020b"
+      },
+      "samples": 8200,
+      "sha256": "876e1e8453221ef72c3dc0001dcd2051a932eef74460d4ca7b77b0334ca4b45e",
+      "steps": 432072
+    },
+    {
+      "case": {
+        "name": "gain increment immediate and saturation",
+        "payload": "080070020800700208007002080070020800700208007002080070020b"
+      },
+      "samples": 9800,
+      "sha256": "6afbcda3620fab9c1780b36d84c0ed97b1a3e32c369586f22df78758a83d01a8",
+      "steps": 526395
+    },
+    {
+      "case": {
+        "name": "gain countdown reload",
+        "payload": "08027002080370020801700208047002080070020b"
+      },
+      "samples": 9000,
+      "sha256": "ccb75d9471415c43df27ca2e0c8c009ae8b73edb6208c6a7743eba99f5785b94",
+      "steps": 476305
+    },
+    {
+      "case": {
+        "name": "gain sentinel FF",
+        "payload": "08ff7002080070020971020b"
+      },
+      "samples": 8200,
+      "sha256": "1450079eb61f80e15fe712149e8143b9acfed90156afb1068dc42fa6450ab9e1",
+      "steps": 429270
+    },
+    {
+      "case": {
+        "name": "gain ramp and step counter interaction",
+        "payload": "09080270ff080270ff080270ff080270ff0b"
+      },
+      "samples": 211000,
+      "sha256": "10dfd2d7c4be4815bc7e526b8e98537fbe8c0595f9f3f601952d507accb9271d",
+      "steps": 13026940
+    },
+    {
+      "case": {
+        "name": "zero-duration note followed by timed note",
+        "payload": "700071020b"
+      },
+      "samples": 7400,
+      "sha256": "a1b9fc23c03238a8b8237ab7479a1c1a23a3907da9016828deeb1402e41fd039",
+      "steps": 377315
+    }
+  ]
+}

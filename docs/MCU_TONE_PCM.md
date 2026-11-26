@@ -84,9 +84,10 @@ one unit to one NRT control tick. This is not a full OS boot or a measurement
 of real handset time. The 75-unit lookahead is from original task code.
 The pre-peripheral PCM is verified, **not** the speaker waveform, physical
 volume ramp, analog gain curve, DSP alternate route, or actual real-time
-scheduler jitter. The bounded interpreter remains limited to the supported
-ISA subset; `fastthmb.c` is a host-only accelerator, not runtime synth code.
-The port never links the emulator.
+scheduler jitter. The bounded interpreter now classifies all opcode values and supports
+the tested single-slot control commands, with safe input restrictions; `fastthmb.c` is a host-only accelerator, not runtime synth code.
+The port never links the emulator. The extended control corpus adds six
+fresh MCU PCM comparisons (253,600 samples); see `EXTENDED_TESTS.txt`.
 
 ## Reproduction
 
