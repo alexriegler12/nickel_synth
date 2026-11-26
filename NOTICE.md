@@ -16,3 +16,8 @@ license only for material you have the right to license. No permissive license
 or legal clearance is asserted. For a redistributable clean bank, use your
 own compatible waveform and instrument tables instead of the original ROM
 data. Nokia and device names are used for identification and attribution.
+
+The README banner is an AI-generated illustration based on a user-supplied
+Nokia 2300 reference image. It depicts Nokia trademarks for historical
+identification and does not imply Nokia endorsement. Review the rights to
+the reference imagery and marks before public redistribution.

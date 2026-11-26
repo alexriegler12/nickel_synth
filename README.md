@@ -1,5 +1,9 @@
 # nickel_synth
 
+<p align="center">
+  <img src="docs/images/nickel-synth.png" alt="nickel_synth — Nokia 2300 (RM-4) synthesis engine; portable C89 implementation with verified reference tests" width="100%">
+</p>
+
 A standalone, fixed-point, ANSI C89 reconstruction of the Nokia 2300 (RM-4
 v8.11) ROM synthesizer, intended for resource-constrained embedded systems.
 It is independent of the later Series 30 DLS synthesizer and codec registry.
@@ -23,6 +27,11 @@ The library has no heap allocation, floating point, `libm`, DLS parser, OS
 calls, firmware emulator or dependency on the parent repository. All runtime
 state is caller-owned; immutable data can live in flash. Host applications
 may allocate file buffers, but the synth never allocates them.
+
+**[Quick start](#build-and-listen) · [Live MIDI](#live-synthesis-no-midi-file-required) · [Configuration](#configuration) · [Ringtones](#factory-ringtones) · [Validation](docs/VALIDATION.md) · [Reverse engineering](docs/REVERSE_ENGINEERING.md)**
+
+The banner’s bit-exact verification claim refers to the tested reference
+configurations and fixtures, not all possible inputs or physical handset output.
 
 ## Build and listen
 
@@ -119,6 +128,8 @@ No change to the original ROM bank is required to scale RAM or CPU usage.
 | `NICKEL_DRUMS` | 1 | Include original PCM percussion samples; zero removes sample arrays. |
 | `NICKEL_NRT` | 1 | Include NRT initialization and direct note commands. |
 | `NICKEL_NRT_QUEUE` | 8 if NRT | Scheduled NRT event slots, 0..64. Zero retains direct NRT only. |
+| `NICKEL_TONE_FIFO` | 32 | Mode FIFO for the optional legacy tone reader, 0..32. |
+| `NICKEL_TONE_LIMIT` | 100000UL | Maximum interpreter operations per stream, for bounded decoding. |
 | `NICKEL_VIBRATION` | 1 | Include optional original channel-16 vibration callback. |
 | `NICKEL_GM_APPROX` | 0 | Enable approximate GM fallback and conventional note-off/sustain behavior. |
 | `NICKEL_STD_TIMING` | GM mode | Fractional PPQN timing with scheduled tempo changes. |
@@ -200,6 +211,7 @@ It reproduces the firmware-traced note schedule. `make tone-render`
 builds a schedule dumper and preview player:
 
 ```sh
+make tone-render
 build/toneplay --schedule "ringtones/Monophonic/Do-mi-so.tone"
 make tone-pcm-render
 build-mcu/toneplay --mcu "ringtones/Monophonic/Do-mi-so.tone" > tone.s16le
