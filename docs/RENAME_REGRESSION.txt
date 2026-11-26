@@ -1,0 +1,21 @@
+nickel_synth rename regression
+Host C89 profiles:
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=20000 voices=6 layers=2 tracks=10 state=1256 mix=32
+PASS rate=16000 voices=6 layers=2 tracks=10 state=1328 mix=16
+PASS rate=8000 voices=2 layers=1 tracks=0 state=236 mix=8
+Original-rate PCM reference comparisons:
+13/13 exact, 3779376 PCM words
+8-bit multiply PCM reference comparisons:
+13/13 exact, 3779376 PCM words
+Single-rate PCM reference comparisons:
+13/13 exact, 1889688 PCM words
+AVR classic object-only cross compilation (full, db28, tiny):
+=== AVR object-only: full ===
+00000000 g     O .bss	000004ae nickel_state_bytes
+=== AVR object-only: db28 ===
+00000000 g     O .bss	000004ae nickel_state_bytes
+=== AVR object-only: tiny ===
+00000000 g     O .bss	000000e8 nickel_state_bytes
+No AVR128DB28 hardware test performed.

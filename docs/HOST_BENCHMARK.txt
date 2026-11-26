@@ -1,0 +1,13 @@
+Same host, GCC -O2, six sustained dual-layer voices, 20 kHz internal / 40 kHz PCM, 100000 ticks each; host CPU time only.
+old 1
+100000 ticks, 2000000 internal frames, 131537 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802
+new 1
+100000 ticks, 2000000 internal frames, 98537 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802
+old 2
+100000 ticks, 2000000 internal frames, 148849 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802
+new 2
+100000 ticks, 2000000 internal frames, 129816 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802
+old 3
+100000 ticks, 2000000 internal frames, 151124 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802
+new 3
+100000 ticks, 2000000 internal frames, 131503 clock ticks, CLOCKS_PER_SEC=1000000, checksum=3275238802

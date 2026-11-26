@@ -1,0 +1,12 @@
+track 1 spu 100 units 20
+half 0 tick 10 nonzero bytes 3811
+output 36000 sha256 0272b69773e9d2edf66589e457de4bebad4e2f0cbc707c9503af89f84f1baba6 ARM 7351 Thumb 764432
+18000 words at 40000 Hz, state 1256 bytes
+2300-part-7-12000-3: PASS 18000 words
+1/1 exact; 18000 PCM words; original source: fresh execution + archive
+track 4000 spu 20 units 100
+half 0 tick 50 nonzero bytes 3944
+half 10 tick 550 nonzero bytes 3895
+output 80000 sha256 5205f1ffdb886d03683209f50be4743b0b282173e3c3405cbecfe784c1858d6c ARM 23850 Thumb 2031919
+2300-nrt: PASS 40000 words
+1/1 exact; 40000 PCM words; original source: fresh execution + archive

@@ -1,0 +1,44 @@
+CC ?= cc
+AR ?= ar
+CFLAGS ?= -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror
+CONFIG ?=
+BUILD ?= build
+INCLUDES = -Iinclude
+SRC = src/nksynth.c src/nkcodec.c src/nkmidi.c src/nktone.c
+OBJ = $(SRC:src/%.c=$(BUILD)/%.o)
+HEADERS = $(wildcard include/*.h src/*.h)
+.PHONY: all clean test FORCE render nrt-render
+all: $(BUILD)/libnick.a
+$(BUILD)/cfg.stp: FORCE
+	@mkdir -p $(BUILD)
+	@printf '%s\n' '$(CC)' '$(CFLAGS)' '$(CPPFLAGS)' '$(CONFIG)' > $(BUILD)/cfg.tmp
+	@cmp -s $(BUILD)/cfg.tmp $@ && rm $(BUILD)/cfg.tmp || mv $(BUILD)/cfg.tmp $@
+$(BUILD)/%.o: src/%.c $(HEADERS) $(BUILD)/cfg.stp
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) -c $< -o $@
+$(BUILD)/libnick.a: $(OBJ)
+	$(AR) rcs $@ $^
+$(BUILD)/render: examples/render.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+$(BUILD)/test: tests/test.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+render: $(BUILD)/render
+test: $(BUILD)/test
+	$(BUILD)/test
+clean:
+	rm -rf $(BUILD)
+$(BUILD)/nrtrend: examples/nrtrend.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+nrt-render: $(BUILD)/nrtrend
+$(BUILD)/bench: examples/bench.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+bench: $(BUILD)/bench
+.PHONY: bench
+
+$(BUILD)/toneplay: examples/toneplay.c $(BUILD)/libnick.a
+	$(CC) $(INCLUDES) $(CPPFLAGS) $(CONFIG) $(CFLAGS) $^ -o $@
+.PHONY: tone-render check parity
+tone-render: $(BUILD)/toneplay
+parity: render nrt-render
+	python3 tools/check_firmware.py --build $(BUILD)
+check: test render nrt-render tone-render parity
+	python3 tools/check_tones.py --build $(BUILD)

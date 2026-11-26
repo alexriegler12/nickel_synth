@@ -1,0 +1,46 @@
+=== AVR object-only: full ===
+build-avr-full/rm4_synth.o:	file format elf32-avr
+  2 .text              00001b6e 00000000 TEXT
+  3 .rela.text         000001ec 00000000 
+  4 .progmem.data      00001e71 00000000 DATA
+  5 .rela.progmem.data 00000078 00000000 
+build-avr-full/rm4_codec.o:	file format elf32-avr
+  2 .text         0000139c 00000000 TEXT
+  3 .rela.text    00000198 00000000 
+  4 .progmem.data 000000d2 00000000 DATA
+build-avr-full/rm4_midi.o:	file format elf32-avr
+  2 .text         0000104a 00000000 TEXT
+  3 .rela.text    000000c0 00000000 
+00000000 g     O .bss	000004ae rm4_state_bytes
+000004ae g     O .bss	00000060 rm4_voice_bytes
+0000050e g     O .bss	0000001b rm4_track_bytes
+=== AVR object-only: db28 ===
+build-avr-db28/rm4_synth.o:	file format elf32-avr
+  2 .text              00001b4e 00000000 TEXT
+  3 .rela.text         000001ec 00000000 
+  4 .progmem.data      00001e71 00000000 DATA
+  5 .rela.progmem.data 00000078 00000000 
+build-avr-db28/rm4_codec.o:	file format elf32-avr
+  2 .text         00001364 00000000 TEXT
+  3 .rela.text    00000198 00000000 
+  4 .progmem.data 000000d2 00000000 DATA
+build-avr-db28/rm4_midi.o:	file format elf32-avr
+  2 .text         0000104a 00000000 TEXT
+  3 .rela.text    000000c0 00000000 
+00000000 g     O .bss	000004ae rm4_state_bytes
+000004ae g     O .bss	00000060 rm4_voice_bytes
+0000050e g     O .bss	0000001b rm4_track_bytes
+=== AVR object-only: tiny ===
+build-avr-tiny/rm4_synth.o:	file format elf32-avr
+  2 .text              00001a00 00000000 TEXT
+  3 .rela.text         000001f8 00000000 
+  4 .progmem.data      00000344 00000000 DATA
+  5 .rela.progmem.data 00000030 00000000 
+build-avr-tiny/rm4_codec.o:	file format elf32-avr
+  2 .text         00000684 00000000 TEXT
+  3 .rela.text    000000c0 00000000 
+build-avr-tiny/rm4_midi.o:	file format elf32-avr
+  2 .text         0000000c 00000000 TEXT
+00000000 g     O .bss	000000e8 rm4_state_bytes
+000000e8 g     O .bss	00000034 rm4_voice_bytes
+0000011c g     O .bss	0000001f rm4_track_bytes

@@ -1,0 +1,22 @@
+cc -Iinclude   -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c build/librm4.a -o build/test
+build/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+make: Nothing to be done for 'render'.
+make: Nothing to be done for 'nrt-render'.
+cc -Iinclude  -DRM4_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c build-mul8/librm4.a -o build-mul8/test
+build-mul8/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+make: Nothing to be done for 'render'.
+make: Nothing to be done for 'nrt-render'.
+cc -Iinclude  -DRM4_MUL8=1 -DRM4_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c build-mono/librm4.a -o build-mono/test
+build-mono/test
+PASS rate=20000 voices=6 layers=2 tracks=10 state=1256 mix=32
+make: Nothing to be done for 'render'.
+make: Nothing to be done for 'nrt-render'.
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_RATE=16000UL -DRM4_OUTPUT_2X=0 -DRM4_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c build-gm/librm4.a -o build-gm/test
+build-gm/test
+PASS rate=16000 voices=6 layers=2 tracks=10 state=1328 mix=16
+make: Nothing to be done for 'render'.
+cc -Iinclude  -DRM4_TRACKS=0 -DRM4_VOICES=2 -DRM4_LAYERS=1 -DRM4_RATE=8000UL -DRM4_DRUMS=0 -DRM4_OUTPUT_2X=0 -DRM4_GM_APPROX=1 -DRM4_VIBRATION=0 -DRM4_NRT=0 -DRM4_MIX_FRAMES=8 -DRM4_GM_BEND=0 -DRM4_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c build-min/librm4.a -o build-min/test
+build-min/test
+PASS rate=8000 voices=2 layers=1 tracks=0 state=236 mix=8

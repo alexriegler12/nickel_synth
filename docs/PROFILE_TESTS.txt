@@ -1,0 +1,41 @@
+build/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+make: Nothing to be done for 'render'.
+make: Nothing to be done for 'nrt-render'.
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nksynth.c -o bmul8/nksynth.o
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkcodec.c -o bmul8/nkcodec.o
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkmidi.c -o bmul8/nkmidi.o
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nktone.c -o bmul8/nktone.o
+ar rcs bmul8/libnick.a bmul8/nksynth.o bmul8/nkcodec.o bmul8/nkmidi.o bmul8/nktone.o
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c bmul8/libnick.a -o bmul8/test
+bmul8/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/render.c bmul8/libnick.a -o bmul8/render
+cc -Iinclude  -DNICKEL_MUL8=1 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/nrtrend.c bmul8/libnick.a -o bmul8/nrtrend
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nksynth.c -o bmono/nksynth.o
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkcodec.c -o bmono/nkcodec.o
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkmidi.c -o bmono/nkmidi.o
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nktone.c -o bmono/nktone.o
+ar rcs bmono/libnick.a bmono/nksynth.o bmono/nkcodec.o bmono/nkmidi.o bmono/nktone.o
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c bmono/libnick.a -o bmono/test
+bmono/test
+PASS rate=20000 voices=6 layers=2 tracks=10 state=1256 mix=32
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/render.c bmono/libnick.a -o bmono/render
+cc -Iinclude  -DNICKEL_MUL8=1 -DNICKEL_OUTPUT_2X=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/nrtrend.c bmono/libnick.a -o bmono/nrtrend
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nksynth.c -o bgm/nksynth.o
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkcodec.c -o bgm/nkcodec.o
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkmidi.c -o bgm/nkmidi.o
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nktone.c -o bgm/nktone.o
+ar rcs bgm/libnick.a bgm/nksynth.o bgm/nkcodec.o bgm/nkmidi.o bgm/nktone.o
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c bgm/libnick.a -o bgm/test
+bgm/test
+PASS rate=16000 voices=6 layers=2 tracks=10 state=1328 mix=16
+cc -Iinclude  -DNICKEL_GM_APPROX=1 -DNICKEL_RATE=16000UL -DNICKEL_OUTPUT_2X=0 -DNICKEL_MIX_FRAMES=16 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/render.c bgm/libnick.a -o bgm/render
+cc -Iinclude  -DNICKEL_TRACKS=0 -DNICKEL_VOICES=2 -DNICKEL_LAYERS=1 -DNICKEL_RATE=8000UL -DNICKEL_DRUMS=0 -DNICKEL_OUTPUT_2X=0 -DNICKEL_GM_APPROX=1 -DNICKEL_VIBRATION=0 -DNICKEL_NRT=0 -DNICKEL_MIX_FRAMES=8 -DNICKEL_GM_BEND=0 -DNICKEL_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nksynth.c -o bmin/nksynth.o
+cc -Iinclude  -DNICKEL_TRACKS=0 -DNICKEL_VOICES=2 -DNICKEL_LAYERS=1 -DNICKEL_RATE=8000UL -DNICKEL_DRUMS=0 -DNICKEL_OUTPUT_2X=0 -DNICKEL_GM_APPROX=1 -DNICKEL_VIBRATION=0 -DNICKEL_NRT=0 -DNICKEL_MIX_FRAMES=8 -DNICKEL_GM_BEND=0 -DNICKEL_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkcodec.c -o bmin/nkcodec.o
+cc -Iinclude  -DNICKEL_TRACKS=0 -DNICKEL_VOICES=2 -DNICKEL_LAYERS=1 -DNICKEL_RATE=8000UL -DNICKEL_DRUMS=0 -DNICKEL_OUTPUT_2X=0 -DNICKEL_GM_APPROX=1 -DNICKEL_VIBRATION=0 -DNICKEL_NRT=0 -DNICKEL_MIX_FRAMES=8 -DNICKEL_GM_BEND=0 -DNICKEL_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nkmidi.c -o bmin/nkmidi.o
+cc -Iinclude  -DNICKEL_TRACKS=0 -DNICKEL_VOICES=2 -DNICKEL_LAYERS=1 -DNICKEL_RATE=8000UL -DNICKEL_DRUMS=0 -DNICKEL_OUTPUT_2X=0 -DNICKEL_GM_APPROX=1 -DNICKEL_VIBRATION=0 -DNICKEL_NRT=0 -DNICKEL_MIX_FRAMES=8 -DNICKEL_GM_BEND=0 -DNICKEL_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror -c src/nktone.c -o bmin/nktone.o
+ar rcs bmin/libnick.a bmin/nksynth.o bmin/nkcodec.o bmin/nkmidi.o bmin/nktone.o
+cc -Iinclude  -DNICKEL_TRACKS=0 -DNICKEL_VOICES=2 -DNICKEL_LAYERS=1 -DNICKEL_RATE=8000UL -DNICKEL_DRUMS=0 -DNICKEL_OUTPUT_2X=0 -DNICKEL_GM_APPROX=1 -DNICKEL_VIBRATION=0 -DNICKEL_NRT=0 -DNICKEL_MIX_FRAMES=8 -DNICKEL_GM_BEND=0 -DNICKEL_PCM8=0 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror tests/test.c bmin/libnick.a -o bmin/test
+bmin/test
+PASS rate=8000 voices=2 layers=1 tracks=0 state=236 mix=8

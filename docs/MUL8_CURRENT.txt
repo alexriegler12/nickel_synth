@@ -1,0 +1,14 @@
+2300-willow: PASS 33894 words
+2300-24: PASS 64000 words
+2300-35: PASS 47880 words
+2300-36: PASS 107406 words
+2300-native-00: PASS 1122876 words
+2300-native-01: PASS 510000 words
+2300-native-02: PASS 209880 words
+2300-native-03: PASS 234000 words
+2300-native-04: PASS 1363440 words
+2300-part-7-12000-3: PASS 18000 words
+2300-part-2-6500--5: PASS 14000 words
+2300-part-0-13000-12: PASS 14000 words
+2300-nrt: PASS 40000 words
+13/13 exact; 3779376 PCM words; original source: archived independent captures

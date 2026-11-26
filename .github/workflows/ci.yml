@@ -1,0 +1,11 @@
+name: Host validation
+on: [push, pull_request]
+jobs:
+  c89:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make check
+      - run: sh tools/profiles.sh
+      - run: python3 tools/check_firmware.py --build bmul8
+      - run: python3 tools/check_firmware.py --build bmono --mono

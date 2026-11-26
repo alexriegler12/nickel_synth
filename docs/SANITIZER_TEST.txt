@@ -1,0 +1,9 @@
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_MUL8=1 -O1 -g -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -c src/rm4_synth.c -o build-san/rm4_synth.o
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_MUL8=1 -O1 -g -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -c src/rm4_codec.c -o build-san/rm4_codec.o
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_MUL8=1 -O1 -g -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -c src/rm4_midi.c -o build-san/rm4_midi.o
+ar rcs build-san/librm4.a build-san/rm4_synth.o build-san/rm4_codec.o build-san/rm4_midi.o
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_MUL8=1 -O1 -g -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer tests/test.c build-san/librm4.a -o build-san/test
+build-san/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1392 mix=32
+cc -Iinclude  -DRM4_GM_APPROX=1 -DRM4_MUL8=1 -O1 -g -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer examples/render.c build-san/librm4.a -o build-san/render
+1153106 words at 40000 Hz, state 1392 bytes

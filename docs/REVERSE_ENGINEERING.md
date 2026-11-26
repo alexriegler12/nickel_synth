@@ -1,0 +1,58 @@
+# Reverse engineering and reproducibility
+
+## Scope and input identity
+
+The target is the Nokia 2300 RM-4 v8.11 decoded big-endian ARMv4T MCU, flash
+base `0x01000000`, SHA-256
+`088476777bd8ca582ab5d92b252cf18fae6557bd7001dfe533f983ac0432d15d`.
+The original named ringtone records come from a different image, the PPM with
+SHA-256 `03ecee1fe6ffd21152bfb451b5a468063ee869032f54974ac24c458430b807fa`.
+These are decoded images, not original flash update containers. The earlier
+research used a DCT4 transformation with key 0x1B85. Neither full image is shipped.
+
+## Reconstruction method
+
+1. Identify Thumb functions and ROM literal references in the decoded MCU.
+   Distinguish the ROM instrument engine from the later DLS architecture.
+2. Recover typed wave descriptors and instrument records from big-endian bytes.
+   `research/extract_2300_rom.py MCU.bin` emits the original logical tables;
+   the shipped header adapts these to configurable flash storage.
+3. Reconstruct the arithmetic semantically, not as a register machine. Preserve
+   integer wrap, the signed division convention, tick-based linear envelopes,
+   phase increments, voice allocation and output clipping/interpolation.
+4. Execute the original constructor, sequencer and renderer in the bounded
+   ARMv4T interpreter (`research/arm7.py`). Only allocation/free are modeled;
+   the synthesis instructions themselves execute. The harness is not a complete
+   phone emulator and does not model analog DAC/speaker behavior.
+5. Compare complete numerical PCM streams against the native C89 port. Keep
+   failed original-parser cases visible rather than silently counting them as passes.
+6. Refactor the public interface for caller-owned storage and scale CPU/RAM.
+   Revalidate the optimized multiplication and single-rate output separately.
+
+| Firmware address | Role |
+|---|---|
+| `01075EBA` | Constructor |
+| `01075FEC` | MIDI initialization |
+| `0107638C` | Render half-buffer |
+| `0107641E` | Completion |
+| `01076464`, `010764AA`, `01076560` | NRT setup/on/off |
+| `010765EE`, `01076626` | Envelope ramp and update |
+| `01076770` | Phase increment |
+| `0115DD2C`, `0116059C` | Wave and instrument records |
+| `0117649C` | NRT frequency table |
+
+## Original execution
+
+```sh
+make render nrt-render
+python3 tools/check_firmware.py --firmware /path/to/decoded-mcu.bin --case 2300-nrt
+python3 tools/check_firmware.py --firmware /path/to/decoded-mcu.bin
+python3 research/check_ppm.py /path/to/decoded-ppm.bin
+```
+
+The full instruction-level suite may be slow. The first command with firmware
+checks the original NRT note-ID wrapper, not the PPM command interpreter.
+For this revision two fresh executions (part override and NRT) were compared
+against archived PCM and the native library. See `FRESH_ORACLE.txt`.
+The PPM checker is supplied but could not be run against the full decoded PPM
+in this revision, because only its extracted payloads and manifest were available.
