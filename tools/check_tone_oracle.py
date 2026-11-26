@@ -31,7 +31,7 @@ def main():
     exe = ROOT/a.build/'toneplay'
     count = notes = instructions = 0
     for case in archive['cases']:
-        p = ROOT/'ringtones/Tone candidates'/case['name']
+        p = ROOT/'ringtones/Monophonic'/case['name']
         data = p.read_bytes()
         assert hashlib.sha256(data).hexdigest() == case['sha256']
         passes, scale = case['passes'], case['scale']

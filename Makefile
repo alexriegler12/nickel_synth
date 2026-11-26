@@ -40,6 +40,19 @@ $(BUILD)/toneplay: examples/toneplay.c $(BUILD)/libnick.a
 tone-render: $(BUILD)/toneplay
 parity: render nrt-render
 	python3 tools/check_firmware.py --build $(BUILD)
-check: test render nrt-render tone-render parity
+check: test render nrt-render tone-render parity tone-pcm-check
 	python3 tools/check_tones.py --build $(BUILD)
 	python3 tools/check_tone_oracle.py --build $(BUILD)
+
+# Exact monophonic reference profile uses the firmware's 64 queue records.
+# Small-memory builds can retain their smaller configurable queue.
+.PHONY: tone-pcm-check tone-pcm-render
+tone-pcm-render:
+	$(MAKE) BUILD=build-mcu CONFIG=-DNICKEL_NRT_QUEUE=64 tone-render
+tone-pcm-check: tone-pcm-render
+	python3 tools/check_tone_pcm.py --build build-mcu
+
+.PHONY: fast-oracle
+fast-oracle:
+	mkdir -p build
+	$(CC) -O3 -shared -fPIC research/fastthmb.c -o build/fastthumb.so

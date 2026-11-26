@@ -54,8 +54,8 @@ The full instruction-level suite may be slow. The first command with firmware
 checks the original NRT note-ID wrapper, not the PPM command interpreter.
 For this revision two fresh executions (part override and NRT) were compared
 against archived PCM and the native library. See `FRESH_ORACLE.txt`.
-The PPM checker is supplied but could not be run against the full decoded PPM
-in this revision, because only its extracted payloads and manifest were available.
+The PPM checker has now been rerun using the original RM-4 flash archive:
+all 36 original records, including names and payloads, match. See `PPM_NAMES.md`.
 
 ## Monophonic command interpreter (follow-up)
 
@@ -71,3 +71,11 @@ the old 8-unit timing assumption and verified integer pitch scaling and repeat
 semantics. The portable C reader was changed only after capturing the original
 traces. Both original routing configurations and all 31 recovered tone streams
 are covered; see `TONE_FORMAT.md` for addresses, assumptions and remaining gaps.
+
+## End-to-end MCU-path follow-up
+
+The original audio wrapper, mailbox message layout, NRT task dispatcher,
+persistent task descriptor, scheduling offset and PCM renderer were connected
+in the original instruction oracle. All 31 named monophonic ringtones match
+portable PCM in the modeled pre-peripheral MCU path. See `MCU_TONE_PCM.md` for
+exact addresses, tests, emulator acceleration and remaining boundaries.

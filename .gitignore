@@ -17,3 +17,5 @@ avr-*/
 __pycache__/
 firmware/
 *.bin
+build-*/
+*.so

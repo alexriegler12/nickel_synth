@@ -1,0 +1,37 @@
+Attraction: PASS 905800 samples
+Bee: PASS 183000 samples
+Bumpy: PASS 243000 samples
+Bureau: PASS 655000 samples
+Burr: PASS 594800 samples
+Caprice: PASS 217000 samples
+Croak: PASS 160600 samples
+Cuckoo clock: PASS 507000 samples
+Do-mi-so: PASS 199800 samples
+Espionage: PASS 339800 samples
+Fly: PASS 148600 samples
+Fool about: PASS 385800 samples
+Funfair: PASS 279800 samples
+Groove: PASS 237400 samples
+Hat Dance: PASS 622200 samples
+Intro: PASS 219000 samples
+Jester: PASS 492400 samples
+Jumping: PASS 273800 samples
+Low: PASS 195000 samples
+Modem: PASS 266600 samples
+Polite: PASS 314200 samples
+Polska: PASS 1130200 samples
+Ring: PASS 645200 samples
+Ring ring: PASS 155000 samples
+Rise'n shine: PASS 261400 samples
+Robo N1X: PASS 231000 samples
+Rote: PASS 681600 samples
+Tap dance: PASS 316600 samples
+That's it!: PASS 307000 samples
+Tingle: PASS 194000 samples
+Tweet: PASS 107800 samples
+31/31 exact; 11470400 portable samples
+
+Independent unaccelerated Python execution of Tweet: SHA-256 3184a5b1ffb3aecbd34d629652351206683d4aec3481cc182471e731ad2311a4 (matches fast interpreter and C89 PCM).
+
+32-entry queue: 31/31 archived PCM lengths and hashes matched.
+16-entry queue: Caprice exceeds configured queue capacity (expected bounded failure).

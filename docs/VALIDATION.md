@@ -106,3 +106,16 @@ backend; the note schedules are identical. These results validate nominal
 sequencing, raw control operands and discrete gain under a virtual timer model,
 not the handset/DSP PCM. Run `python3 tools/check_tone_oracle.py --firmware MCU.bin`
 for fresh verification. See `TONE_FORMAT.md` and `TONE_TESTS.txt`.
+
+## Full MCU-path monophonic PCM and PPM names
+
+Fresh original instruction execution matched 31/31 complete monophonic PCM
+streams (11,470,400 samples) under the modeled clock and mailbox at the
+pre-peripheral digital PCM boundary. The original decoded PPM supplied all
+36 names and payloads, checked exactly. `make check` now also checks the
+31 independent archived original PCM hashes and lengths. Run
+`make tone-pcm-render fast-oracle` and
+`python3 tools/check_tone_pcm.py --build build-mcu --firmware MCU.bin --fast build/fastthumb.so --jobs 4`
+for fresh byte-for-byte comparisons. See `MCU_TONE_PCM.md` and `PPM_NAMES.md`.
+The historical preview-only limitations above still apply to no-option
+preview rendering, the DSP alternative and physical handset outputs.

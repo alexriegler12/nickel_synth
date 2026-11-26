@@ -1,0 +1,146 @@
+build/test
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+cc -Iinclude   -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/toneplay.c build/libnick.a -o build/toneplay
+python3 tools/check_firmware.py --build build
+33894 words at 40000 Hz, state 1256 bytes
+2300-willow: PASS 33894 words
+64000 words at 40000 Hz, state 1256 bytes
+2300-24: PASS 64000 words
+47880 words at 40000 Hz, state 1256 bytes
+2300-35: PASS 47880 words
+107406 words at 40000 Hz, state 1256 bytes
+2300-36: PASS 107406 words
+1122876 words at 40000 Hz, state 1256 bytes
+2300-native-00: PASS 1122876 words
+510000 words at 40000 Hz, state 1256 bytes
+2300-native-01: PASS 510000 words
+209880 words at 40000 Hz, state 1256 bytes
+2300-native-02: PASS 209880 words
+234000 words at 40000 Hz, state 1256 bytes
+2300-native-03: PASS 234000 words
+1363440 words at 40000 Hz, state 1256 bytes
+2300-native-04: PASS 1363440 words
+18000 words at 40000 Hz, state 1256 bytes
+2300-part-7-12000-3: PASS 18000 words
+14000 words at 40000 Hz, state 1256 bytes
+2300-part-2-6500--5: PASS 14000 words
+14000 words at 40000 Hz, state 1256 bytes
+2300-part-0-13000-12: PASS 14000 words
+2300-nrt: PASS 40000 words
+13/13 exact; 3779376 PCM words; original source: archived independent captures
+make BUILD=build-mcu CONFIG=-DNICKEL_NRT_QUEUE=64 tone-render
+make[1]: Entering directory '/mnt/data/nickel_release/nickel_synth'
+cc -Iinclude  -DNICKEL_NRT_QUEUE=64 -O2 -std=c89 -pedantic-errors -Wall -Wextra -Werror examples/toneplay.c build-mcu/libnick.a -o build-mcu/toneplay
+make[1]: Leaving directory '/mnt/data/nickel_release/nickel_synth'
+python3 tools/check_tone_pcm.py --build build-mcu
+Attraction: PASS 905800 samples
+Bee: PASS 183000 samples
+Bumpy: PASS 243000 samples
+Bureau: PASS 655000 samples
+Burr: PASS 594800 samples
+Caprice: PASS 217000 samples
+Croak: PASS 160600 samples
+Cuckoo clock: PASS 507000 samples
+Do-mi-so: PASS 199800 samples
+Espionage: PASS 339800 samples
+Fly: PASS 148600 samples
+Fool about: PASS 385800 samples
+Funfair: PASS 279800 samples
+Groove: PASS 237400 samples
+Hat Dance: PASS 622200 samples
+Intro: PASS 219000 samples
+Jester: PASS 492400 samples
+Jumping: PASS 273800 samples
+Low: PASS 195000 samples
+Modem: PASS 266600 samples
+Polite: PASS 314200 samples
+Polska: PASS 1130200 samples
+Ring: PASS 645200 samples
+Ring ring: PASS 155000 samples
+Rise'n shine: PASS 261400 samples
+Robo N1X: PASS 231000 samples
+Rote: PASS 681600 samples
+Tap dance: PASS 316600 samples
+That's it!: PASS 307000 samples
+Tingle: PASS 194000 samples
+Tweet: PASS 107800 samples
+31/31 exact; 11470400 portable samples
+python3 tools/check_tones.py --build build
+1122876 words at 40000 Hz, state 1256 bytes
+510000 words at 40000 Hz, state 1256 bytes
+209880 words at 40000 Hz, state 1256 bytes
+234000 words at 40000 Hz, state 1256 bytes
+1363440 words at 40000 Hz, state 1256 bytes
+name,kind,events,preview_samples,sha256
+Attraction,legacy-tone,89,902800,b171071a9723e39de65565bec3347a5a2e91d74983530ede00fc422159716c3e
+Bee,legacy-tone,31,180000,401222dd0f7f855393d58e96ebd71834e670851ab4f534202faf20078d5d9ba6
+Bumpy,legacy-tone,118,240000,245570300e223fe804a5b4aa83b16a659b906947f92d96eed0709b4c4ac6692a
+Bureau,legacy-tone,122,652000,0246052c2767d27cbd0f90304c73ea2d86875baf2bad4c6fd62d7f381a455d4a
+Burr,legacy-tone,874,591800,e7aef03b9db69c785c498be6f642515e09e78bcd1cea49fbb9c06385b81352f8
+Caprice,legacy-tone,198,214000,5f04f381d17d61cc688f3f2b9c3a379b18e956af7d298653fc4c893386aeb8ad
+Croak,legacy-tone,46,157600,78924d0efbccdfeec9b247855733d276dd2e7ad051d6fc11ca68799c136c21da
+Cuckoo clock,legacy-tone,207,504000,bdd1bf1508876dd71d54ef85bcc0b71c5243d0c75f3cda5854c9165ed78f54b4
+Do-mi-so,legacy-tone,17,196800,11ea2e9bb965b20bfbf0149a841594e08fd2edc1fbbe9246f38b741354312b95
+Espionage,legacy-tone,74,336800,23890c7ac613979eb8af9fab8fd86cbc0bf99cffb0c9bd9b57234b701ff34814
+Fly,legacy-tone,28,145600,bde9e09721d9e0a540f75527a739a36d8efd2ae296af821788513657550a82dc
+Fool about,legacy-tone,198,382800,184016ecee5957e94f16b37664e0100d8c64b338b6ab4ec721f1bcbee1b933f7
+Funfair,legacy-tone,83,276800,2981bae5290f20152e1057890fb6633c29014152eae1ac66ccb693a9b38b8f8f
+Groove,legacy-tone,60,234400,b0c277401cc24faa05a66b044e2abebb66cb753358b9cdf790e48da2619a908e
+Hat Dance,legacy-tone,103,619200,d5763c3b3ba5cb3074b6bc9a6b4cb9cf62b0ca2d35fee59f60de0501b4fd77e0
+Hummingbird,MIDI,,1122876,22e8c712f73ae6f24b257c8c69cb0d0dfc77a89569ed6199498fb0305bb124d8
+Intro,legacy-tone,41,216000,049074a9065de419712702ab725cd846d07686166952809415b3b193fa262b92
+Jester,legacy-tone,104,489400,b5fa7b251f5e6bc0c2cd6a231a2e87fcf85721fe412bd1043400725019782d5b
+Jumping,legacy-tone,37,270800,d717dceba35863e20e66c9a215e10d1ef32871c6fb2f11c2742c62383353c543
+Low,legacy-tone,48,192000,4b6e319c271cc98dbad7d49321e763b73075548e6a77776fca62c8cd0964a961
+Luminosity,MIDI,,510000,64417e2060910c18cfde9d3ed79fb25f6b7a9702ee0ebe3df181054c2718f6d3
+Modem,legacy-tone,315,263600,e69402f05d5fb89bd0bd287ae47faef5a1ce89b3f6ad0e20c7362e4d2ade10a5
+Nokia Tune,MIDI,,209880,8650e6ba98866f2ad6f2def7c486cb656ca5d3190cef86ed84ad608ac76b8d5c
+Polite,legacy-tone,39,311200,367372ecf951203058a345e30d0c8ab235fafdf8ae619e12f234d2742b7f5c0c
+Polska,legacy-tone,201,1127200,617e2ab91fe960b806af2f94ba30875fb0b3d853f854421442c5d7fb8092abdb
+Ring,legacy-tone,361,642200,87e52a67736c635d83ce579e6d7f17272f160b782153511038aefd48e86e4276
+Ring ring,legacy-tone,30,152000,dfbb08f6b5a0d2de159e2309738d73e3e04f856e7e622595192b2a44218657ed
+Rise'n shine,legacy-tone,65,258400,b20dcd203df7c42c6f3cbe16c5fb19ab1e4cec091b679a422f3cda72f03c68de
+Robo N1X,legacy-tone,44,228000,d3d96092ec7306bf6058f0e7c24c04badc93f128d8948cf8d1f9dd78c7276674
+Rote,legacy-tone,166,678600,d50ec3df9a525f69951c0c9a463f8d6bc2be83d9bb2fa9ba11aca60be8b2be45
+Sanguine,MIDI,,234000,0dc4616f3dd253ed754f54d6ab4e231bfe6fb3a812dfe2f4631bd26306efb312
+Streetwise,MIDI,,1363440,0b1c4b9a9bb9a1d15081b04d64a8fc00c3a5b0787aad33349cf9c364f035f606
+Tap dance,legacy-tone,149,313600,19d8aec7a508749660da5a8957411455f09b99776a9e59daedbd60bd17de416a
+That's it!,legacy-tone,42,304000,40998883e1e1138a3ae9b26d8980fbef3471f54bc871c034edebc1985d055442
+Tingle,legacy-tone,115,191000,03b1e46a78ad6c681d638e41518b416bfa6ecd4e101e935f307a2551aaa2a057
+Tweet,legacy-tone,21,104800,5a5e06ebe5f48c330411858cf3c0b018bf939692303f112e1dc5d4e656f75639
+PASS: 36 resource hashes, 31 independent event expansions and audible-preview buffers, 5 MIDI renders, 6 malformed streams
+python3 tools/check_tone_oracle.py --build build
+Attraction.tone passes=1 scale=10: PASS 89 scheduled events
+Bee.tone passes=1 scale=10: PASS 31 scheduled events
+Bumpy.tone passes=1 scale=10: PASS 118 scheduled events
+Bureau.tone passes=1 scale=10: PASS 122 scheduled events
+Burr.tone passes=1 scale=10: PASS 874 scheduled events
+Caprice.tone passes=1 scale=10: PASS 198 scheduled events
+Croak.tone passes=1 scale=10: PASS 46 scheduled events
+Cuckoo clock.tone passes=1 scale=10: PASS 207 scheduled events
+Do-mi-so.tone passes=1 scale=10: PASS 17 scheduled events
+Espionage.tone passes=1 scale=10: PASS 74 scheduled events
+Fly.tone passes=1 scale=10: PASS 28 scheduled events
+Fool about.tone passes=1 scale=10: PASS 198 scheduled events
+Funfair.tone passes=1 scale=10: PASS 83 scheduled events
+Groove.tone passes=1 scale=10: PASS 60 scheduled events
+Hat Dance.tone passes=1 scale=10: PASS 103 scheduled events
+Intro.tone passes=1 scale=10: PASS 41 scheduled events
+Jester.tone passes=1 scale=10: PASS 104 scheduled events
+Jumping.tone passes=1 scale=10: PASS 37 scheduled events
+Low.tone passes=1 scale=10: PASS 48 scheduled events
+Modem.tone passes=1 scale=10: PASS 315 scheduled events
+Polite.tone passes=1 scale=10: PASS 39 scheduled events
+Polska.tone passes=1 scale=10: PASS 201 scheduled events
+Ring ring.tone passes=1 scale=10: PASS 30 scheduled events
+Ring.tone passes=1 scale=10: PASS 361 scheduled events
+Rise'n shine.tone passes=1 scale=10: PASS 65 scheduled events
+Robo N1X.tone passes=1 scale=10: PASS 44 scheduled events
+Rote.tone passes=1 scale=10: PASS 166 scheduled events
+Tap dance.tone passes=1 scale=10: PASS 149 scheduled events
+That's it!.tone passes=1 scale=10: PASS 42 scheduled events
+Tingle.tone passes=1 scale=10: PASS 115 scheduled events
+Tweet.tone passes=1 scale=10: PASS 21 scheduled events
+Do-mi-so.tone passes=2 scale=8: PASS 34 scheduled events
+PASS: 63 route-profile comparisons, 6686 note/rest comparisons, 1210069 original instructions in captures
+Scope: nominal schedule, discrete gain state, raw controls; not physical output or handset PCM.

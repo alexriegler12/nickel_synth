@@ -1,0 +1,30 @@
+[
+  {
+    "archive": "RM-004 v.08.11 2300",
+    "file": "rm4_08.110",
+    "role": "MCU",
+    "base": 16777216,
+    "key": 7045,
+    "size": 1554872,
+    "chunks": 96,
+    "sha256": "088476777bd8ca582ab5d92b252cf18fae6557bd7001dfe533f983ac0432d15d",
+    "raw_sha256": "733ae24b6d4da6a85d78e99c72b14da96d194866b490c269a2693048d29d6bd2",
+    "version": [
+      "RM-4"
+    ]
+  },
+  {
+    "archive": "RM-004 v.08.11 2300",
+    "file": "rm4_08.11ej",
+    "role": "PPM",
+    "base": 18284544,
+    "key": 7045,
+    "size": 451004,
+    "chunks": 28,
+    "sha256": "03ecee1fe6ffd21152bfb451b5a468063ee869032f54974ac24c458430b807fa",
+    "raw_sha256": "45435f1a686fc550e7f0701d73cf778ae880c07166e082c39750195ebb49cc6b",
+    "version": [
+      "RM-4"
+    ]
+  }
+]

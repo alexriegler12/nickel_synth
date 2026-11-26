@@ -90,8 +90,8 @@ concurrent slots and accessory-dependent branches remain outside the tests.
 make tone-render
 python3 tools/check_tone_oracle.py
 python3 tools/check_tone_oracle.py --firmware /path/to/decoded-mcu.bin
-build/toneplay --schedule "ringtones/Tone candidates/Do-mi-so.tone"
-build/toneplay --notes "ringtones/Tone candidates/Do-mi-so.tone"
+build/toneplay --schedule "ringtones/Monophonic/Do-mi-so.tone"
+build/toneplay --notes "ringtones/Monophonic/Do-mi-so.tone"
 ```
 
 `--schedule` columns: timestamp, opcode, mapped tone ID or control operand,
@@ -110,3 +110,8 @@ The preview renderer uses the recovered schedule and NRT engine, but merges
 consecutive equal IDs, ignores physical control actions and gain changes, and
 adds a 100 ms tail. **It is not a firmware PCM equivalence test.** The 13
 separate PCM reference comparisons remain in the synthesizer regression suite.
+
+The distinct `--mcu` mode now submits the original 75-unit-delayed NRT queue
+commands. All 31 factory monophonic streams passed fresh byte-for-byte MCU
+PCM comparisons; see [complete MCU path](MCU_TONE_PCM.md). The original
+PPM name records were also freshly checked; see [names](PPM_NAMES.md).

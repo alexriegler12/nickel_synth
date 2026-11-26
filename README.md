@@ -181,8 +181,8 @@ Nokia ringtone container. `nickel_note_hz` also accepts an explicit frequency.
 ## Validation and provenance
 
 Run `make check` for C89 unit tests, 13 byte-for-byte firmware PCM comparisons,
-all 36 resource hashes, five MIDI renders, 31 legacy tone decode/preview tests
-and 63 original-interpreter route/profile trace comparisons.
+all 36 resource hashes, five MIDI renders, 31 legacy tone decode/preview tests,
+63 original-interpreter route/profile trace comparisons, and 31 MCU-path PCM length/hash comparisons.
 No external research archive or firmware is required for archived comparisons.
 Use `sh tools/profiles.sh` for five build profiles. See [validation](docs/VALIDATION.md)
 and [reverse engineering](docs/REVERSE_ENGINEERING.md) for reproduction using a
@@ -198,15 +198,19 @@ structure and reproduces the firmware-traced note schedule. `make tone-render`
 builds a schedule dumper and preview player:
 
 ```sh
-build/toneplay --schedule "ringtones/Tone candidates/Do-mi-so.tone"
-build/toneplay "ringtones/Tone candidates/Do-mi-so.tone" > tone.s16le
+build/toneplay --schedule "ringtones/Monophonic/Do-mi-so.tone"
+make tone-pcm-render
+build-mcu/toneplay --mcu "ringtones/Monophonic/Do-mi-so.tone" > tone.s16le
 ffplay -f s16le -ar 40000 -ac 1 tone.s16le
 ```
 
-All 31 legacy tone schedules match the original interpreter in both ARM and
-DSP routing configurations. The preview is **not firmware-PCM-exact**: it does
-not reproduce physical control or gain outputs or the original task/DSP audio
-pipeline. See [tone interpreter analysis](docs/TONE_FORMAT.md).
+All 31 legacy tone schedules match both original routing configurations.
+The new `--mcu` mode matches **all 31 original MCU-path PCM outputs** under
+the modeled clock and mailbox, before external gain and analog/DSP output.
+The no-option renderer remains the smaller immediate-note preview. Original
+UTF-16BE names were freshly verified against the decoded PPM. See
+[MCU PCM verification](docs/MCU_TONE_PCM.md), [PPM name extraction](docs/PPM_NAMES.md)
+and [tone interpreter analysis](docs/TONE_FORMAT.md).
 
 ## Source and Git layout
 

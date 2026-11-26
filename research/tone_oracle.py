@@ -8,7 +8,7 @@ from arm7 import CPU
 SHA='088476777bd8ca582ab5d92b252cf18fae6557bd7001dfe533f983ac0432d15d'
 BASE=0x1000000; G=0x7184; DATA=0x180000; DESC=0x17f000
 
-def trace(rom, payload, slot=2, volume=5, passes=1, mode=0xf1, route_index=0, scale=10):
+def trace(rom, payload, slot=2, volume=5, passes=1, mode=0xf1, route_index=0, scale=10, arm_calls=None):
     c=CPU([(BASE,rom)]); c.mem=bytearray(0x200000)
     s=G+0x30+slot*28; c.mem[DATA:DATA+len(payload)]=payload
     c.put(DESC,4,DATA); c.put(DESC+4,1,slot)
@@ -35,6 +35,8 @@ def trace(rom, payload, slot=2, volume=5, passes=1, mode=0xf1, route_index=0, sc
         controls.append([cpu.load(G+12,4),cpu.r[0]])
     def arm_route(cpu):
         routes.append([cpu.r[3],cpu.r[0],'arm',cpu.load(s+13,1)])
+        if arm_calls is not None:
+            arm_calls.append((cpu.r[3],cpu.r[0],bool(cpu.r[1]),cpu.r[2],cpu.load(s+13,1)))
         cpu.put(0x4510,1,2)
     def dsp_route(cpu):routes.append([cpu.load(G+12,4),cpu.r[0],'dsp',cpu.r[1]])
     def timer(cpu):

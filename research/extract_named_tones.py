@@ -2,8 +2,9 @@
 """Extract named TONE records from decoded PPM images without modifying payloads.
 
 The data files themselves are not licensed by this script. Supply original
-firmware locally. A TONE sequence beginning 00 02 fc 09 is a candidate for the
-NRT application-level format, not a claim of a verified bytecode decoder.
+firmware locally. A TONE sequence beginning 00 02 fc 09 identifies the corpus-observed legacy
+monophonic format. The historical extraction directory name nrt-candidates
+is retained for compatibility with the parent archive.
 """
 import argparse
 import collections
