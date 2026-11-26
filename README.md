@@ -181,7 +181,8 @@ Nokia ringtone container. `nickel_note_hz` also accepts an explicit frequency.
 ## Validation and provenance
 
 Run `make check` for C89 unit tests, 13 byte-for-byte firmware PCM comparisons,
-all 36 resource hashes, five MIDI renders and 31 legacy tone decode/preview tests.
+all 36 resource hashes, five MIDI renders, 31 legacy tone decode/preview tests
+and 63 original-interpreter route/profile trace comparisons.
 No external research archive or firmware is required for archived comparisons.
 Use `sh tools/profiles.sh` for five build profiles. See [validation](docs/VALIDATION.md)
 and [reverse engineering](docs/REVERSE_ENGINEERING.md) for reproduction using a
@@ -193,17 +194,19 @@ research tool only; it is never linked to the library.
 The [ringtones](ringtones/README.md) directory contains all 36 named records
 recovered from one RM-4 v8.11 PPM: five MIDI and 31 legacy tone streams.
 The optional C89 `nktone.h` / `nktone.c` reader expands their observed command
-structure. `make tone-render` builds a provisional preview player:
+structure and reproduces the firmware-traced note schedule. `make tone-render`
+builds a schedule dumper and preview player:
 
 ```sh
-build/toneplay --events "ringtones/Tone candidates/Do-mi-so.tone"
+build/toneplay --schedule "ringtones/Tone candidates/Do-mi-so.tone"
 build/toneplay "ringtones/Tone candidates/Do-mi-so.tone" > tone.s16le
 ffplay -f s16le -ar 40000 -ac 1 tone.s16le
 ```
 
-This preview is **not firmware-bit-exact**: the raw tone interpreter, control
-semantics and time-unit mapping still need original instruction-level validation.
-The NRT note-ID synthesis interface is separately firmware-tested.
+All 31 legacy tone schedules match the original interpreter in both ARM and
+DSP routing configurations. The preview is **not firmware-PCM-exact**: it does
+not reproduce physical control or gain outputs or the original task/DSP audio
+pipeline. See [tone interpreter analysis](docs/TONE_FORMAT.md).
 
 ## Source and Git layout
 

@@ -42,3 +42,4 @@ parity: render nrt-render
 	python3 tools/check_firmware.py --build $(BUILD)
 check: test render nrt-render tone-render parity
 	python3 tools/check_tones.py --build $(BUILD)
+	python3 tools/check_tone_oracle.py --build $(BUILD)

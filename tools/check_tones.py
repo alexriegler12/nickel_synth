@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 def expand(data):
-    # Independent recursive expansion (the C implementation uses a loop stack).
+    # Independent recursive expansion (the C implementation uses one repeat counter).
     assert data[:4] == bytes([0,2,252,9])
     def block(pos, nested):
         out = []
@@ -36,7 +36,7 @@ def expand(data):
         raise ValueError('missing terminator')
     events, pos = block(4, False)
     assert pos == len(data)
-    return events
+    return [(1,9,0)]+events
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--build',default='build');a=ap.parse_args()
@@ -58,7 +58,7 @@ def main():
             actual=[tuple(map(int,line.split(','))) for line in subprocess.check_output([exe,'--events',p],text=True,timeout=10).splitlines()]
             assert actual==expected and any(e[0]==2 for e in actual)
             pcm=subprocess.check_output([exe,p],timeout=60)
-            assert len(pcm)==(100+8*sum(e[2] for e in actual if e[0] in (2,3)))*40*2 and any(pcm)
+            assert len(pcm)==(100+5*sum(e[2] for e in actual if e[0] in (2,3)))*40*2 and any(pcm)
             counts['tone']+=1
             print(f'{row["name"]},legacy-tone,{len(actual)},{len(pcm)//2},{hashlib.sha256(pcm).hexdigest()}')
     with tempfile.TemporaryDirectory() as temp:

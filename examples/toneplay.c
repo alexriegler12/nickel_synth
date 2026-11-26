@@ -1,8 +1,9 @@
 /* Host tool: dump decoded events or render a provisional monophonic preview.
- * Timing and tone-ID translation are hypotheses, not a firmware parser port. */
+ * Timing and note IDs are firmware-traced; analog output is a preview. */
 #include "nktone.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 static Nickel synth;
 static NickelTone tone;
@@ -41,10 +42,17 @@ int main(int argc, char **argv)
     NickelSource source;
     NickelToneEvent event;
     int rc, dump, current = 0;
-    if (argc != 2 && argc != 3)
+    unsigned int passes = 1, scale = 10;
+    if (argc != 2 && argc != 3 && argc != 5)
         return 1;
-    dump = argc == 3 && !strcmp(argv[1], "--events");
-    if (argc == 3 && !dump)
+    dump = argc >= 3 && !strcmp(argv[1], "--events") ? 1 :
+           argc >= 3 && !strcmp(argv[1], "--schedule") ? 2 :
+           argc >= 3 && !strcmp(argv[1], "--notes") ? 3 : 0;
+    if (argc == 5 && (dump == 2 || dump == 3)) {
+        passes = (unsigned int)atoi(argv[2]);
+        scale = (unsigned int)atoi(argv[3]);
+    }
+    if (argc >= 3 && !dump)
         return 1;
     file = fopen(argv[argc - 1], "rb");
     if (!file)
@@ -57,29 +65,41 @@ int main(int argc, char **argv)
     source.read = file_read;
     source.user = file;
     source.size = (nickel_u32)size;
-    if (!nickel_tone_open(&tone, &source) || !nickel_nrt_init(&synth, 1)) {
+    if (!nickel_tone_open_ex(&tone, &source, passes, scale) || !nickel_nrt_init(&synth, 1)) {
         fclose(file);
         return 1;
     }
     while ((rc = nickel_tone_next(&tone, &event)) > 0) {
+        if (dump == 3) {
+            if (event.kind != NICKEL_TONE_CONTROL)
+                printf("%lu,%u,%u,%u,%u\n", (unsigned long)event.timestamp,
+                       event.opcode, event.tone_id, event.value, event.gain);
+            continue;
+        }
+        if (dump == 2) {
+            printf("%lu,%u,%u,%u\n", (unsigned long)event.timestamp,
+                   event.opcode, event.kind == NICKEL_TONE_CONTROL ? event.value : event.tone_id,
+                   event.kind == NICKEL_TONE_CONTROL ? 0 : event.value);
+            continue;
+        }
         if (dump) {
             printf("%u,%u,%u\n", event.kind, event.opcode, event.value);
             continue;
         }
         if (event.kind == NICKEL_TONE_CONTROL)
-            continue; /* Preserve these in --events; gain behavior unresolved. */
+            continue; /* Preserve these in --events; physical control output is not simulated. */
         if (event.kind == NICKEL_TONE_REST) {
             if (current && !nickel_nrt_off(&synth)) { rc = -1; break; }
             current = 0;
-        } else if (current != event.opcode) {
+        } else if (current != event.tone_id) {
             if (current && !nickel_nrt_off(&synth)) { rc = -1; break; }
-            /* Candidate mapping: 0x40 is rest, 0x6e maps to ID 46 (440 Hz). */
-            if (!nickel_nrt_on(&synth, (unsigned char)(event.opcode - 64))) {
+            /* Use the firmware-confirmed tone ID. */
+            if (!nickel_nrt_on(&synth, event.tone_id)) {
                 rc = -1; break;
             }
-            current = event.opcode;
+            current = event.tone_id;
         }
-        if (!ticks((unsigned long)event.value * 8UL)) { rc = -1; break; }
+        if (!ticks((unsigned long)event.duration)) { rc = -1; break; }
     }
     fclose(file);
     if (rc < 0)

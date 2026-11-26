@@ -93,6 +93,16 @@ manifest. Run `make check` without the parent project; run
 captures. `FRESH_ORACLE.txt` records the two freshly executed cases. All 13
 archived comparisons passed in the default, MUL8 and native single-rate
 profiles. `RELEASE_TESTS.txt` lists all 36 asset tests, including 31 legacy
-tone expansions and preview renders. The legacy tone interpreter itself is
-not proven equivalent to firmware; its preview results are not part of the
-13 bit-exact reference comparisons. `Nugget.mid` remains an incomplete oracle.
+tone expansions and preview renders. The legacy tone reader now matches original interpreter event traces for all
+31 resources in two route profiles, plus a two-pass pitch-scale probe. Its
+preview PCM is not part of the 13 bit-exact PCM reference comparisons. `Nugget.mid` remains an incomplete oracle.
+
+## Original monophonic command interpreter
+
+Fresh execution and archived replay both passed 63 route/profile cases, 6,686
+note/rest comparisons and 8,086 schedule-row comparisons. The original traces
+contain 1,210,069 executed instructions. The two route profiles differ in audio
+backend; the note schedules are identical. These results validate nominal
+sequencing, raw control operands and discrete gain under a virtual timer model,
+not the handset/DSP PCM. Run `python3 tools/check_tone_oracle.py --firmware MCU.bin`
+for fresh verification. See `TONE_FORMAT.md` and `TONE_TESTS.txt`.

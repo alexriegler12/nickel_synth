@@ -1,0 +1,37 @@
+Attraction.tone passes=1 scale=10: PASS 89 scheduled events
+Bee.tone passes=1 scale=10: PASS 31 scheduled events
+Bumpy.tone passes=1 scale=10: PASS 118 scheduled events
+Bureau.tone passes=1 scale=10: PASS 122 scheduled events
+Burr.tone passes=1 scale=10: PASS 874 scheduled events
+Caprice.tone passes=1 scale=10: PASS 198 scheduled events
+Croak.tone passes=1 scale=10: PASS 46 scheduled events
+Cuckoo clock.tone passes=1 scale=10: PASS 207 scheduled events
+Do-mi-so.tone passes=1 scale=10: PASS 17 scheduled events
+Espionage.tone passes=1 scale=10: PASS 74 scheduled events
+Fly.tone passes=1 scale=10: PASS 28 scheduled events
+Fool about.tone passes=1 scale=10: PASS 198 scheduled events
+Funfair.tone passes=1 scale=10: PASS 83 scheduled events
+Groove.tone passes=1 scale=10: PASS 60 scheduled events
+Hat Dance.tone passes=1 scale=10: PASS 103 scheduled events
+Intro.tone passes=1 scale=10: PASS 41 scheduled events
+Jester.tone passes=1 scale=10: PASS 104 scheduled events
+Jumping.tone passes=1 scale=10: PASS 37 scheduled events
+Low.tone passes=1 scale=10: PASS 48 scheduled events
+Modem.tone passes=1 scale=10: PASS 315 scheduled events
+Polite.tone passes=1 scale=10: PASS 39 scheduled events
+Polska.tone passes=1 scale=10: PASS 201 scheduled events
+Ring ring.tone passes=1 scale=10: PASS 30 scheduled events
+Ring.tone passes=1 scale=10: PASS 361 scheduled events
+Rise'n shine.tone passes=1 scale=10: PASS 65 scheduled events
+Robo N1X.tone passes=1 scale=10: PASS 44 scheduled events
+Rote.tone passes=1 scale=10: PASS 166 scheduled events
+Tap dance.tone passes=1 scale=10: PASS 149 scheduled events
+That's it!.tone passes=1 scale=10: PASS 42 scheduled events
+Tingle.tone passes=1 scale=10: PASS 115 scheduled events
+Tweet.tone passes=1 scale=10: PASS 21 scheduled events
+Do-mi-so.tone passes=2 scale=8: PASS 34 scheduled events
+PASS: 63 route-profile comparisons, 6686 note/rest comparisons, 1210069 original instructions in captures
+Scope: nominal schedule, discrete gain state, raw controls; not physical output or handset PCM.
+PASS rate=40000 voices=6 layers=2 tracks=10 state=1256 mix=32
+13/13 exact; 3779376 PCM words; original source: archived independent captures
+PASS: 36 resource hashes, 31 independent event expansions and audible-preview buffers, 5 MIDI renders, 6 malformed streams

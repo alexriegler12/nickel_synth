@@ -56,3 +56,18 @@ For this revision two fresh executions (part override and NRT) were compared
 against archived PCM and the native library. See `FRESH_ORACLE.txt`.
 The PPM checker is supplied but could not be run against the full decoded PPM
 in this revision, because only its extracted payloads and manifest were available.
+
+## Monophonic command interpreter (follow-up)
+
+The original `01081E70` command loop was identified by its jump table and the
+`00 02 FC 09` factory tone header. Its caller and 28-byte slot layout were
+recovered, then the original routine was executed with real PPM payloads using
+`research/tone_oracle.py` and the existing ARM interpreter. The initializer,
+outer-pass setter, command dispatcher, route classifier, and gain timer handler
+run as original instructions. Observers capture the actual register arguments
+and timestamps; only OS timer dispatch and peripheral/audio outputs are modeled.
+The original is never called by the runtime library. This independently disproved
+the old 8-unit timing assumption and verified integer pitch scaling and repeat
+semantics. The portable C reader was changed only after capturing the original
+traces. Both original routing configurations and all 31 recovered tone streams
+are covered; see `TONE_FORMAT.md` for addresses, assumptions and remaining gaps.
